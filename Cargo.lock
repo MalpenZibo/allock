@@ -855,7 +855,7 @@ dependencies = [
 [[package]]
 name = "guido"
 version = "0.13.0"
-source = "git+https://github.com/MalpenZibo/guido?branch=main#043ae7d4ef6d023f36f1e3aa8956dfd42d526ab8"
+source = "git+https://github.com/MalpenZibo/guido?branch=main#439159b8bf174e628bb974d5dd9b78cde93435a4"
 dependencies = [
  "bitflags",
  "bytemuck",
@@ -884,7 +884,7 @@ dependencies = [
 [[package]]
 name = "guido-macros"
 version = "0.13.0"
-source = "git+https://github.com/MalpenZibo/guido?branch=main#043ae7d4ef6d023f36f1e3aa8956dfd42d526ab8"
+source = "git+https://github.com/MalpenZibo/guido?branch=main#439159b8bf174e628bb974d5dd9b78cde93435a4"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2077,7 +2077,7 @@ dependencies = [
 [[package]]
 name = "styletto"
 version = "0.1.0"
-source = "git+https://github.com/MalpenZibo/styletto?branch=main#6a2c7f4025ca8b2f8ce00f70c3e88330c4b02b4d"
+source = "git+https://github.com/MalpenZibo/styletto?branch=main#4a0063c1d14db995f6c3a68410ded5cb5b0b04c3"
 dependencies = [
  "guido",
  "image",
