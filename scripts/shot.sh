@@ -4,7 +4,8 @@
 #   scripts/shot.sh --list
 #   scripts/shot.sh <scene> <out.png> [key=value]...
 # key=value are the keys of the [appearance] table (mode, density, shape,
-# material, motion, theme, ...). The clock, the machine and the accounts are
+# material, motion, theme, ...), and system=dark|light is what the desktop
+# prefers, which mode=auto follows. The clock, the machine and the accounts are
 # fixed, so the same arguments give the same pixels. e.g.
 #   scripts/shot.sh lock/card /tmp/card.png mode=light material=glass
 # Needs a GPU adapter; the first run builds in release.

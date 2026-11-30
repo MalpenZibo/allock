@@ -92,7 +92,22 @@ impl Scene {
         snapshots: super::Snapshots,
         tune: impl FnOnce(&mut Config),
     ) -> Option<Self> {
+        Self::on(ColorScheme::NoPreference, mode, snapshots, tune)
+    }
+
+    /// As [`with`](Self::with), on a desktop that prefers `system`, which
+    /// `mode = "auto"` follows.
+    fn on(
+        system: ColorScheme,
+        mode: Mode,
+        snapshots: super::Snapshots,
+        tune: impl FnOnce(&mut Config),
+    ) -> Option<Self> {
         let mut app = Headless::new()?;
+        app.set_appearance(Appearance {
+            color_scheme: system,
+            ..Default::default()
+        });
         let output = app.connect_output("eDP-1");
 
         let mut config = Config::default();
@@ -461,7 +476,9 @@ usage: scripts/shot.sh --list
 key=value are the keys of the [appearance] table: theme, dark_flavor,
 light_flavor, accent, seed, wallpaper, variant, contrast, mode, density,
 shape, material, motion, fonts.sans, fonts.mono, dark.<colour>,
-light.<colour>.";
+light.<colour>. system=dark or system=light, not a key of the table, is
+what the desktop prefers, which mode=auto follows (system=none, no
+preference, by default).";
 
 /// The keys of the `[appearance]` table, and the tables whose keys are free.
 const SHOT_KEYS: &[&str] = &[
@@ -533,9 +550,19 @@ fn shot() {
     }
 
     let mut table = String::new();
+    let mut system = ColorScheme::NoPreference;
     for pair in pairs {
         let (key, value) = pair.split_once('=').unwrap();
         let key = key.trim();
+        if key == "system" {
+            system = match value.trim() {
+                "dark" => ColorScheme::Dark,
+                "light" => ColorScheme::Light,
+                "none" => ColorScheme::NoPreference,
+                _ => panic!("system={value}: expected dark, light or none"),
+            };
+            continue;
+        }
         if !SHOT_KEYS.contains(&key) && !SHOT_TABLES.iter().any(|t| key.starts_with(t)) {
             panic!("unknown appearance key {key:?}\n\n{SHOT_USAGE}");
         }
@@ -564,7 +591,9 @@ fn shot() {
     } else {
         Default::default()
     };
-    let Some(mut s) = Scene::with(mode, snapshots, |config| config.appearance = appearance) else {
+    let Some(mut s) = Scene::on(system, mode, snapshots, |config| {
+        config.appearance = appearance
+    }) else {
         panic!("no GPU adapter; nothing drawn");
     };
 

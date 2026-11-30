@@ -24,9 +24,9 @@
 - Lock screen through `ext-session-lock-v1`, one surface per monitor, hotplug included
 - greetd greeter with a user picker and a session picker
 - One island: it grows out of a dot at the top straight into the login card,
-  with the fingerprint reader listening, folds up into a pill at the top when
+  with the fingerprint reader listening, folds up into a strip at the top when
   nobody is there, and back into the dot when you are in
-- Type to unlock: the key that wakes the pill is the first character of the password
+- Type to unlock: the key that wakes the strip is the first character of the password
 - Password through PAM, fingerprint through fprintd (lock screen only)
 - Works on its own, with any bar or none; a bar that draws an island of its
   own can hand it over through an optional D-Bus handoff, off by default
@@ -168,8 +168,8 @@ The rest of the look:
 
 ```toml
 [appearance]
-mode = "auto"                     # auto | dark | light; a lock cannot ask the
-                                  # desktop, so auto is dark
+mode = "auto"                     # auto | dark | light; auto is the desktop's
+                                  # side, dark where there is none to ask
 density = "default"               # compact | default | comfortable
 shape = "soft"                    # square | soft | round
 material = "solid"                # solid | translucent | glass
