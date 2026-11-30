@@ -13,6 +13,7 @@ mod rest;
 mod snapshots;
 mod tick;
 
+use std::cell::OnceCell;
 use std::path::Path;
 use std::rc::Rc;
 
@@ -28,6 +29,8 @@ use crate::services::snapshot::Snapshot;
 use crate::system::user::UserInfo;
 use flow::{Flow, Phase};
 use styletto::Ui;
+use styletto::theme::config::UiConfig;
+use styletto::theme::presets::Mode as Side;
 
 pub type Snapshots = std::sync::Arc<std::collections::HashMap<String, Snapshot>>;
 
@@ -35,8 +38,8 @@ pub type Snapshots = std::sync::Arc<std::collections::HashMap<String, Snapshot>>
 #[derive(Clone)]
 pub struct Screen {
     pub config: Rc<Config>,
-    /// What styletto's components read.
-    pub ui: Ui,
+    /// What styletto's components read, through [`Screen::ui`].
+    pub ui: Rc<OnceCell<Ui>>,
     /// The picture at `background.path`, resolved once; `None` when unset
     /// or unreadable.
     pub wallpaper: Option<Rc<Path>>,
@@ -63,15 +66,55 @@ pub struct Screen {
 }
 
 impl Screen {
+    /// What styletto's components read. Fixed the first time it is read, as
+    /// the first output's screen is built, which `App` holds until the
+    /// desktop has said dark or light (see `main`): `mode = "auto"` is on the
+    /// desktop's side from the first frame, and every output, one plugged in
+    /// later too, shows the same side.
+    pub fn ui(&self) -> Ui {
+        *self.ui.get_or_init(|| fixed_ui(&self.config.appearance))
+    }
+
     /// Behind the wallpaper, and instead of it: the island's colour, opaque.
     pub fn background(&self) -> Color {
-        self.ui.colors.island.with_alpha(1.0)
+        self.ui().colors.island.with_alpha(1.0)
     }
+
+    /// As [`background`](Self::background), without fixing the side: for a
+    /// surface's own colour, set as soon as the compositor names its
+    /// outputs, which can be before the desktop has said dark or light. The
+    /// screen's opaque background covers it from the first frame.
+    pub fn surface_color(&self) -> Color {
+        let ui = self
+            .ui
+            .get()
+            .copied()
+            .unwrap_or_else(|| fixed_ui(&self.config.appearance));
+        ui.colors.island.with_alpha(1.0)
+    }
+}
+
+/// The `Ui` `appearance` asks for, `auto` on the side the desktop has now.
+/// Read untracked, so an effect that builds a screen is not run again when the
+/// desktop turns, and asked only in `auto`, so a fixed mode opens no D-Bus
+/// connection.
+fn fixed_ui(appearance: &UiConfig) -> Ui {
+    let mut appearance = appearance.clone();
+    if appearance.mode == Side::Auto {
+        let desktop = guido::prelude::appearance().get_untracked().color_scheme;
+        appearance.mode = if Side::Auto.is_dark(desktop) {
+            Side::Dark
+        } else {
+            Side::Light
+        };
+    }
+    // The wallpaper is read already, in `crate::screen`.
+    appearance.ui_blocking()
 }
 
 pub fn view(screen: Screen, output: OutputInfo) -> Container {
     // styletto's components read it from here.
-    styletto::provide_ui(screen.ui);
+    styletto::provide_ui(screen.ui());
     let controls = shows_controls(&screen, output.id);
     let height = create_signal(0.0f32);
     let root_ref = create_widget_ref();

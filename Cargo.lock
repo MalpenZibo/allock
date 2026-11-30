@@ -855,12 +855,13 @@ dependencies = [
 [[package]]
 name = "guido"
 version = "0.13.0"
-source = "git+https://github.com/MalpenZibo/guido?branch=main#439159b8bf174e628bb974d5dd9b78cde93435a4"
+source = "git+https://github.com/MalpenZibo/guido?branch=main#3e454a80d44d32ba30927d747ac544d12065058c"
 dependencies = [
  "bitflags",
  "bytemuck",
  "cosmic-text",
  "etagere",
+ "futures-util",
  "glyphon",
  "guido-macros",
  "image",
@@ -878,13 +879,14 @@ dependencies = [
  "wayland-backend",
  "wayland-protocols",
  "wgpu",
+ "zbus",
  "zeroize",
 ]
 
 [[package]]
 name = "guido-macros"
 version = "0.13.0"
-source = "git+https://github.com/MalpenZibo/guido?branch=main#439159b8bf174e628bb974d5dd9b78cde93435a4"
+source = "git+https://github.com/MalpenZibo/guido?branch=main#3e454a80d44d32ba30927d747ac544d12065058c"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2077,7 +2079,7 @@ dependencies = [
 [[package]]
 name = "styletto"
 version = "0.1.0"
-source = "git+https://github.com/MalpenZibo/styletto?branch=main#4a0063c1d14db995f6c3a68410ded5cb5b0b04c3"
+source = "git+https://github.com/MalpenZibo/styletto?branch=main#08e19135f43e14b34e6098c9ffca43ab3e575171"
 dependencies = [
  "guido",
  "image",
@@ -2417,6 +2419,7 @@ version = "1.29.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bed99139f7dac9b5cfe5f17be4d66dc7079a34dee1d74bcc77217119240e267c"
 dependencies = [
+ "getrandom 0.4.3",
  "js-sys",
  "serde_core",
  "wasm-bindgen",
@@ -3007,9 +3010,9 @@ checksum = "ac366ea532fa8ee6a992cec9dea525b1dc284e69702f36c2ab5fbebadc81ec86"
 
 [[package]]
 name = "zbus"
-version = "6.3.0"
+version = "6.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6b4aae740b23927ceabed962431abab2cdefb9f7f885e5bbab062da09bf580e4"
+checksum = "9a7f9f5dd97fa527c1202ba1cb35d48e07f77d4de8542317c854f7aef22b0668"
 dependencies = [
  "async-trait",
  "bitflags",
@@ -3035,9 +3038,9 @@ dependencies = [
 
 [[package]]
 name = "zbus_macros"
-version = "6.3.0"
+version = "6.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "37c9dd4beaf145c16fcb2902862f50da86e54aed13dd368ddf64a1d17e6b8529"
+checksum = "2f5aa7f2c4ea81b7ccfb26bafefdb4d1a44dd9d4f82c8426173a3727311743e4"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -3060,9 +3063,9 @@ dependencies = [
 
 [[package]]
 name = "zcheapstr"
-version = "1.2.0"
+version = "1.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "939f186d9ecebe044315a5cb6d6f78568bbc21152adc954d5a0c2f58bdbc9920"
+checksum = "2da34e7164b75d803c3197b86e6cf61b874106fbd472c5082575a8bc5fbd0907"
 dependencies = [
  "serde",
 ]

@@ -90,12 +90,14 @@ timeout_ms = 600
 # variant = "tonal-spot"
 # contrast = "standard"
 
-# "auto", "dark" or "light": which flavour shows. A lock comes up before it
-# could ask the desktop, so "auto" shows the dark one.
+# "auto", "dark" or "light": which flavour shows. "auto" is the desktop's side,
+# asked through its portal as the screen comes up (it waits 300 ms at most),
+# and dark where there is none to ask, as a greeter usually has none.
 mode = "auto"
 # "compact", "default" or "comfortable": type, controls and space move a step.
 density = "default"
-# "square", "soft" or "round": corners move a step; pills stay pills.
+# "square", "soft" or "round": corners move a step, the island at rest's
+# ends too; pills stay pills.
 shape = "soft"
 # "solid", "translucent" or "glass": the island's opacity and the blur behind it.
 material = "solid"

@@ -68,9 +68,9 @@ pub fn view(screen: &Screen, controls: Signal<bool>, height: Signal<f32>) -> Con
     // stay concentric.
     let card_corners = radius::around(Size::Lg.height() / 2.0, size::S6.px());
     let corners = move || match shown.get() {
-        // The seed a circle, the rest a pill.
+        // The seed a circle, the rest a strip, whose ends follow the shape.
         View::Seed => Corners::rounded(seed.size / 2.0),
-        View::Rest => Corners::rounded(rest::HEIGHT / 2.0),
+        View::Rest => radius::strip(rest::HEIGHT),
         View::Card | View::Ok => radius::shape(card_corners),
     };
 

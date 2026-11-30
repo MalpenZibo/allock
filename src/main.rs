@@ -103,6 +103,13 @@ async fn main() {
     };
 
     let mut app = App::new();
+    // In `auto` the first frame waits for the desktop to say dark or light,
+    // so a lock on a light desktop does not come up dark and turn. At most
+    // 300 ms, as SDL waits, for a portal still starting; with no session bus
+    // or no portal, as a greeter has, nothing waits, and the side is dark.
+    if config.appearance.mode == styletto::theme::presets::Mode::Auto {
+        app = app.appearance_timeout(Duration::from_millis(300));
+    }
     if let Some(family) = &config.appearance.fonts.sans {
         app = app.default_font_family(FontFamily::name(family));
     }
@@ -132,11 +139,13 @@ fn screen(config: Rc<Config>, mode: Mode, auth: Auth, flow: Flow) -> Screen {
     );
     let time_format = config.clock.time_format.clone();
     Screen {
-        // A lock comes up before it could ask the desktop which side it
-        // prefers: `mode = "auto"` shows the dark one. A wallpaper is read
-        // here, before anything shows, so the island never changes colour on
-        // its way in.
-        ui: config.appearance.ui_blocking(None),
+        // Worked out as the first screen is built (`Screen::ui`). A
+        // wallpaper is read here, before anything shows, so the island never
+        // changes colour on its way in.
+        ui: {
+            config.appearance.read_wallpaper_blocking();
+            Rc::default()
+        },
         wallpaper: config.background.resolved_path().map(Rc::from),
         time: create_memo(move || now.get().format(&time_format).to_string()),
         now,
@@ -476,7 +485,7 @@ fn spawn_fullscreen_surfaces(screen: Screen, keyboard: KeyboardInteractivity) {
                     .keyboard_interactivity(keyboard)
                     .namespace("allock")
                     .output(output.id)
-                    .background_color(screen.background()),
+                    .background_color(screen.surface_color()),
                 move || ui::view(screen.clone(), info.clone()),
             );
             handles.insert(output.id, handle);

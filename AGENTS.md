@@ -72,7 +72,8 @@ scripts/shot.sh lock/card /tmp/card.png                # the lock's card, the de
 scripts/shot.sh greeter/sessions /tmp/s.png mode=light theme=catppuccin material=glass
 ```
 
-`key=value` are the keys of the `[appearance]` table (see the README). The clock (09:41), the
+`key=value` are the keys of the `[appearance]` table (see the README), and `system=dark|light`
+what the desktop prefers, which `mode=auto` follows. The clock (09:41), the
 machine and the accounts are fixed, so the same arguments give the same pixels and a
 before/after pair compares exactly: `magick compare -metric AE before.png after.png null:`
 prints how many pixels differ (0 means none). It needs a GPU adapter; the first run builds in

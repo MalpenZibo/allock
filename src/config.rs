@@ -504,8 +504,8 @@ mod tests {
     fn the_example_config_parses_and_shows_the_defaults() {
         let example: Config = toml::from_str(include_str!("../config.example.toml")).unwrap();
         assert_eq!(
-            example.appearance.ui(None),
-            styletto::theme::config::UiConfig::default().ui(None)
+            example.appearance.ui(),
+            styletto::theme::config::UiConfig::default().ui()
         );
         let (seed, default) = (example.island.seed, SeedConfig::default());
         assert_eq!((seed.size, seed.top), (default.size, default.top));
@@ -528,18 +528,18 @@ mod tests {
         ::image::RgbaImage::from_pixel(16, 16, ::image::Rgba([200, 30, 40, 255]))
             .save(&picture)
             .unwrap();
-        let theme = UiConfig::default().ui(None);
+        let theme = UiConfig::default().ui();
 
         let mut appearance = UiConfig {
             wallpaper: Some(picture.display().to_string()),
             ..UiConfig::default()
         };
         // Its colours, at once: not the theme while styletto reads it.
-        assert_ne!(appearance.ui_blocking(None), theme);
+        assert_ne!(appearance.ui_blocking(), theme);
 
         // One that can't be read shows the theme.
         appearance.wallpaper = Some(dir.join("missing.png").display().to_string());
-        assert_eq!(appearance.ui_blocking(None), theme);
+        assert_eq!(appearance.ui_blocking(), theme);
     }
 
     #[test]
